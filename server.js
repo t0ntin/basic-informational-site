@@ -12,6 +12,7 @@ const __dirname = dirname(__filename);
 
 const PORT = process.env.PORT || 8080;
 
+app.use(express.static(path.join(__dirname, '/public')));
 
 app.get(/^\/$|\/index(\.html)?$/, (req, res) => {
   res.sendFile(path.join(__dirname, 'views', 'index.html'))
